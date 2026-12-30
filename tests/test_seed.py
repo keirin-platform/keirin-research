@@ -61,8 +61,10 @@ class TestDataAndCandidateSeed(unittest.TestCase):
     def test_blind_spot_of_laps(self):
         self.assertTrue(matching("BLIND", 内容=["周回"]))
 
-    def test_weather_candidate(self):
-        self.assertTrue(matching("CAND", kb.load_candidates(ROOT), 内容=["雨"], 見直しの時期=["2026-12"]))
+    def test_weather_laws_and_candidate(self):
+        self.assertTrue(matching("LAW", 内容=["雨", "選手の個人差"], 種別=["個人差の有無"], 状態=["否定"]))
+        self.assertTrue(matching("LAW", 内容=["強風", "逃げ"], 状態=["否定"]))
+        self.assertTrue(matching("CAND", kb.load_candidates(ROOT), 内容=["風の強い"]))
 
     def test_line_linkage_is_somewhere(self):
         laws = matching("LAW", 内容=["ライン", "連動"])
