@@ -235,7 +235,7 @@ class CheckTests(unittest.TestCase):
 
     def test_prefix_file_mismatch(self):
         root = make_tree({"knowledge/domain/rules.md": VALID_RULE + "\n" + VALID_LAW})
-        self.assert_error(kb.check(root), "LAW-001", "LAW の知識は knowledge/domain/laws.md に置く")
+        self.assert_error(kb.check(root), "LAW-001", "LAW の知識は knowledge/domain/laws.md か knowledge/domain/laws-conditions.md に置く")
 
     def test_check_reports_duplicate_id(self):
         errors = self.errors_for(VALID_RULE + "\n" + VALID_RULE)

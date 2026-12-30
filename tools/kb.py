@@ -38,6 +38,11 @@ FILE_FOR_PREFIX = {
     "BLIND": "knowledge/blind-spots.md",
 }
 
+# 1つのファイルに収まらない接頭辞の、2つ目以降の置き場所
+MORE_FILES_FOR_PREFIX = {
+    "LAW": ("knowledge/domain/laws-conditions.md",),
+}
+
 # 禁止語: TERM の「避ける言い方」。置き場所の vocabulary.md 自身は禁止語の検査から外す
 VOCAB_PREFIX = "TERM"
 VOCAB_KEY = "避ける言い方"
@@ -374,9 +379,9 @@ def _check_entry(entry: Entry, known_ids: set[str], first_seen: dict[str, Entry]
     else:
         first_seen[entry.id] = entry
 
-    expected = FILE_FOR_PREFIX[prefix]
-    if entry.path.as_posix() != expected:
-        errors.append(f"{where}: {prefix} の知識は {expected} に置く（ここは {entry.path.as_posix()}）")
+    expected = (FILE_FOR_PREFIX[prefix], *MORE_FILES_FOR_PREFIX.get(prefix, ()))
+    if entry.path.as_posix() not in expected:
+        errors.append(f"{where}: {prefix} の知識は {' か '.join(expected)} に置く（ここは {entry.path.as_posix()}）")
 
     required = COMMON_KEYS + EXTRA_KEYS.get(prefix, ())
     required += EXTRA_KEYS_FOR_KIND.get(entry.fields.get("種別", ""), ())
