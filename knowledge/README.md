@@ -34,7 +34,7 @@
 |---|---|---|
 | `RULE` | 規則・事実（公式の資料かデータの構造で確かめたもの） | `knowledge/domain/rules.md` |
 | `MECH` | レースの仕組み | `knowledge/domain/mechanisms.md` |
-| `LAW` | 法則（自分たちのデータで確かめた傾向） | `knowledge/domain/laws.md`（ライン）か `knowledge/domain/laws-conditions.md`（天候・バンク・番組などの条件） |
+| `LAW` | 法則（自分たちのデータで確かめた傾向） | `knowledge/domain/laws.md`（ラインの並び）、`knowledge/domain/laws-flow.md`（主導権と展開）、`knowledge/domain/laws-conditions.md`（天候・バンク・番組などの条件）のどれか |
 | `TERM` | 用語・避ける言い方 | `knowledge/domain/vocabulary.md` |
 | `METH` | 統計の方法論 | `knowledge/methodology.md` |
 | `COMMIT` | 研究の取り決め | `knowledge/commitments.md` |
