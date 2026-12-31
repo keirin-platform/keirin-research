@@ -40,7 +40,7 @@ FILE_FOR_PREFIX = {
 
 # 1つのファイルに収まらない接頭辞の、2つ目以降の置き場所
 MORE_FILES_FOR_PREFIX = {
-    "LAW": ("knowledge/domain/laws-conditions.md",),
+    "LAW": ("knowledge/domain/laws-flow.md", "knowledge/domain/laws-conditions.md"),
 }
 
 # 禁止語: TERM の「避ける言い方」。置き場所の vocabulary.md 自身は禁止語の検査から外す
